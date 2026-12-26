@@ -1,0 +1,608 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebel Royal</title>
+<link rel="stylesheet" href="css/style.css">
+<style id="sfb-audio-theme">
+  .sfb-audio-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    border-radius: var(--radius, 6px);
+    background: var(--panel-bg, var(--surface, rgba(14, 16, 24, 0.88)));
+    border: 1px solid var(--panel-border, var(--border, rgba(255, 255, 255, 0.18)));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    color: var(--text, var(--fg, #f4f6fb));
+    font-family: var(--font-ui, var(--font, inherit));
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+  .sfb-audio-menu {
+    position: fixed;
+    left: 50%;
+    bottom: 54px;
+    transform: translateX(-50%);
+    z-index: 30;
+  }
+  .sfb-audio-bar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--muted, rgba(244, 246, 251, 0.78));
+    user-select: none;
+  }
+  .sfb-vol-val {
+    min-width: 34px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent, #ff4d8d);
+    font-weight: 700;
+  }
+  .sfb-audio-bar input[type="range"],
+  #adminbar input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 84px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    outline: none;
+    cursor: pointer;
+  }
+  .sfb-audio-bar input[type="range"]::-webkit-slider-thumb,
+  #adminbar input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--accent, #ff4d8d);
+    border: 2px solid var(--panel-bg, #11131a);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+  .sfb-audio-bar input[type="range"]::-moz-range-thumb,
+  #adminbar input[type="range"]::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--accent, #ff4d8d);
+    border: 2px solid var(--panel-bg, #11131a);
+  }
+  #adminbar {
+    flex-wrap: wrap;
+    overflow-x: auto;
+    max-width: 100vw;
+  }
+  #admin-demo {
+    flex: 0 0 auto;
+    display: inline-flex;
+    visibility: visible;
+  }
+</style>
+<style>#pause-overlay.hidden, #btn-pause.hidden { display: none !important; }</style>
+<style id="sfb-slider-spacing">
+/* === SFB_SLIDER_SPACING === */
+#select .sfb-slider-group-shifted {
+  position: relative !important;
+  top: 12px !important;
+  margin-bottom: 12px !important;
+}
+#select #menu-vol-music,
+#select #menu-vol-sfx,
+#select label[for="menu-vol-music"],
+#select label[for="menu-vol-sfx"] {
+  position: static !important;
+  top: auto !important;
+  margin-top: 0 !important;
+}
+</style>
+</head>
+<body>
+<div id="title-screen" class="sfb-title-screen" role="button" tabindex="0" aria-label="Press any button to continue">
+  <div class="sfb-title-inner">
+    <img class="sfb-title-logo brand" src="assets/ui/logo.png" alt="Rebel Royal" onerror="this.style.display='none'" />
+    <div class="sfb-title-prompt">PRESS ANY BUTTON TO CONTINUE</div>
+  </div>
+</div>
+
+<div id="frame">
+  <div id="stage-wrap">
+  <canvas id="game"></canvas>
+
+  <!-- Loading -->
+  <div id="boot" class="overlay">
+    <img class="brand" src="assets/ui/logo.png" alt="Rebel Royal">
+    <div class="boot-track"><div id="boot-bar"></div></div>
+    <p class="boot-note" id="pack-name">Loading fighters&hellip;</p>
+  </div>
+
+  <!--
+    Character select, laid out the way the genre does it: your fighter big on the
+    left, the opponent big on the right, the roster in a strip between them.
+  -->
+  <div id="select" class="overlay hidden">
+    <div id="menu-audio" class="sfb-audio-bar sfb-audio-menu">
+      <label style="display:flex;align-items:center;gap:6px;">Music <input type="range" id="menu-vol-music" min="0" max="100" value="15" style="width:90px;"><span id="menu-vol-music-val" class="sfb-vol-val">15%</span></label>
+      <label style="display:flex;align-items:center;gap:6px;">SFX <input type="range" id="menu-vol-sfx" min="0" max="100" value="95" style="width:90px;"><span id="menu-vol-sfx-val" class="sfb-vol-val">95%</span></label>
+    </div>
+    <img class="brand" src="assets/ui/logo.png" alt="Rebel Royal">
+
+    <div class="pick">
+      <div class="pick-side pick-p1">
+        <!-- The animated bust. A canvas rather than an img: js/portrait.js plays
+             a 25-frame idle into it while the select screen is up. -->
+        <div class="pick-art"><canvas id="pick-art-p1"></canvas></div>
+        <div class="pick-plate">
+          <span class="pick-label">Player 1</span>
+          <strong class="pick-name" id="pick-name-p1">&nbsp;</strong>
+          <span class="pick-tag" id="pick-tag-p1">&nbsp;</span>
+        </div>
+      </div>
+
+      <div class="pick-mid">
+        <p class="select-hint" id="select-hint">Choose your fighter</p>
+        <!-- Shown only once player one is locked in, so the pick can be undone. -->
+        <button type="button" id="pick-back" class="pick-back hidden">&lsaquo; Change fighter</button>
+        <div id="cards"></div>
+        <div id="modes">
+          <button data-mode="1p" class="active"><span>1P vs CPU</span></button>
+          <button data-mode="2p"><span>2 Players</span></button>
+        </div>
+        <!-- One button per STAGES entry, built by showSelect. -->
+        <div class="arena-pick"><span class="arena-label">Arena</span><div id="stages"></div></div>
+        <!-- One button per content pack in packs/manifest.json, built by boot. -->
+        <div class="arena-pick" id="pack-pick"></div>
+        <!-- Test chrome: opens the round already past the damaged threshold, so
+             the battered animation set can be looked at without fighting to it. -->
+        <div class="arena-pick">
+          <span class="arena-label">Test</span>
+          <div id="starts"><button type="button" id="start-damaged">Start damaged</button></div>
+        </div>
+      </div>
+
+      <div class="pick-side pick-p2">
+        <!-- Holds both a portrait and the "?" silhouette; `.unknown` decides
+             which one shows, so the side can go from mystery to a real fighter
+             the moment one is hovered. -->
+        <div class="pick-art pick-art-mystery unknown" id="pick-art-wrap-p2">
+          <canvas id="pick-art-p2"></canvas>
+          <span>?</span>
+        </div>
+        <div class="pick-plate">
+          <span class="pick-label" id="pick-label-p2">Opponent</span>
+          <strong class="pick-name" id="pick-name-p2">? ? ?</strong>
+          <span class="pick-tag" id="pick-tag-p2">Choose your fighter first</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="key-hint">Double-click for full screen &middot; <b>M</b> mute &middot;
+      <b>T</b> tuning &middot; <b>B</b> move bar</p>
+  </div>
+  <!-- Move tester: one button per animation. Hidden until B asks for it. -->
+  <div id="actionbar" class="hidden"></div>
+
+  <!--
+    Admin strip, in the band below the arena. Swapping anything here restarts the
+    round straight into the fight - no announcer, no ROUND.startDelay - so demos
+    can be flicked through. Built by js/game.js from STAGES and CHARACTERS, so a
+    new arena or fighter needs no markup here.
+  -->
+  <div id="adminbar" class="hidden">
+    <div class="admin-group admin-arenas">
+      <span class="admin-label">Arena</span>
+      <div class="admin-row" id="admin-stages"></div>
+    </div>
+        <div class="admin-group">
+      <span class="admin-label">Demo</span>
+      <div class="admin-row">
+        <button type="button" id="admin-demo" class="admin-stage">Auto-fight</button>
+      </div>
+    </div>
+<div class="admin-group">
+      <span class="admin-label" id="admin-label-p1">Player 1</span>
+      <div class="admin-row" id="admin-p1"></div>
+    </div>
+    <div class="admin-group">
+      <span class="admin-label" id="admin-label-p2">Opponent</span>
+      <div class="admin-row" id="admin-p2"></div>
+    </div>
+    <div class="admin-group">
+      <span class="admin-label">Audio</span>
+      <div class="admin-row" style="gap:8px;align-items:center;">
+        <label style="font-size:11px;display:flex;align-items:center;gap:4px;">Music <input type="range" id="admin-vol-music" min="0" max="100" value="15" style="width:72px;"></label>
+        <label style="font-size:11px;display:flex;align-items:center;gap:4px;">SFX <input type="range" id="admin-vol-sfx" min="0" max="100" value="95" style="width:72px;"></label>
+      </div>
+    </div>
+  </div>
+    <!-- Recording rig. Goes with js/demo.js when that is stripped out. -->
+  </div>
+  </div>
+</div>
+
+<script type="module" src="js/game.js"></script>
+  <button type="button" id="btn-pause" class="hidden" aria-label="Pause match">Pause</button>
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="sfb-pause-card">
+      <h2>Paused</h2>
+      <label><span>Music</span><input type="range" id="pause-vol-music" min="0" max="100" value="15"><span id="pause-vol-music-val">15%</span></label>
+      <label><span>SFX</span><input type="range" id="pause-vol-sfx" min="0" max="100" value="95"><span id="pause-vol-sfx-val">95%</span></label>
+      <label><span>Voice</span><input type="range" id="pause-vol-voice" min="0" max="100" value="90"><span id="pause-vol-voice-val">90%</span></label>
+      <div class="sfb-pause-actions">
+        <button type="button" id="pause-resume">Resume</button>
+        <button type="button" id="pause-rematch">Rematch</button>
+        <button type="button" id="pause-select">Character Select</button>
+      </div>
+    </div>
+  </div>
+<!-- SFB_TOUCH_START -->
+<style id="sfb-touch-styles">
+  #sfb-touch-controls {
+    display: none;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  @media (pointer: coarse), (max-width: 900px) {
+    #sfb-touch-controls { display: block; }
+  }
+  .sfb-pad-group {
+    position: fixed;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    display: grid;
+    gap: 8px;
+    pointer-events: auto;
+    touch-action: none;
+  }
+  #sfb-joystick {
+    left: max(18px, env(safe-area-inset-left));
+    bottom: max(22px, env(safe-area-inset-bottom));
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    background: rgba(20, 20, 28, 0.48);
+    backdrop-filter: blur(4px);
+    position: fixed;
+    pointer-events: auto;
+    touch-action: none;
+  }
+  #sfb-joystick-knob {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 62px;
+    height: 62px;
+    margin-left: -31px;
+    margin-top: -31px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    background: rgba(255, 196, 0, 0.65);
+    transform: translate(0px, 0px);
+    transition: transform 40ms linear, background 120ms ease;
+    pointer-events: none;
+  }
+  #sfb-joystick.is-active #sfb-joystick-knob {
+    background: rgba(255, 196, 0, 0.92);
+  }
+  #sfb-actions {
+    right: max(14px, env(safe-area-inset-right));
+    grid-template-columns: 54px 86px;
+    grid-template-rows: repeat(3, 52px) 48px;
+  }
+  .sfb-btn {
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 14px;
+    background: rgba(20, 20, 28, 0.58);
+    color: #fff;
+    font: 700 12px/1 system-ui, sans-serif;
+    touch-action: none;
+    backdrop-filter: blur(4px);
+  }
+  .sfb-btn.is-down {
+    background: rgba(255, 196, 0, 0.72);
+    color: #111;
+    border-color: #fff;
+  }
+  .sfb-btn-special {
+    border-color: rgba(255, 215, 90, 0.75);
+    background: rgba(88, 28, 135, 0.72);
+  }
+  .sfb-btn-dash {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    border-color: rgba(125, 211, 252, 0.75);
+    background: rgba(14, 116, 144, 0.72);
+  }
+</style>
+
+<div id="sfb-touch-controls" aria-label="Touch controls">
+  <div id="sfb-joystick" role="slider" aria-label="Movement joystick">
+    <div id="sfb-joystick-knob"></div>
+  </div>
+
+  <div id="sfb-actions" class="sfb-pad-group">
+    <button type="button" class="sfb-btn sfb-btn-special" data-code="KeyQ" data-key="q">SPECIAL</button>
+    <button type="button" class="sfb-btn" data-code="ControlLeft" data-key="Control">BLK</button>
+    <button type="button" class="sfb-btn" data-code="KeyF" data-key="f">JAB</button>
+    <button type="button" class="sfb-btn" data-code="KeyD" data-key="d">PUNCH</button>
+    <button type="button" class="sfb-btn" data-code="KeyS" data-key="s">KICK</button>
+    <button type="button" class="sfb-btn" data-code="KeyA" data-key="a">HEAVY</button>
+    <button type="button" class="sfb-btn sfb-btn-dash" id="sfb-dash-btn">DASH</button>
+    <button type="button" class="sfb-btn" data-code="Space" data-key=" ">JUMP</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const activePointers = new Map();
+  const codeRefCount = new Map();
+
+  const KEY_META = {
+    ArrowLeft: 'ArrowLeft',
+    ArrowRight: 'ArrowRight',
+    ArrowUp: 'ArrowUp',
+    ArrowDown: 'ArrowDown',
+    KeyQ: 'q',
+    ControlLeft: 'Control',
+    KeyF: 'f',
+    KeyD: 'd',
+    KeyS: 's',
+    KeyA: 'a',
+    Space: ' ',
+  };
+
+  function emitKey(type, code, key) {
+    window.dispatchEvent(new KeyboardEvent(type, {
+      code,
+      key: key || KEY_META[code] || code,
+      bubbles: true,
+      cancelable: true
+    }));
+  }
+
+  function pressCode(code, key) {
+    const count = (codeRefCount.get(code) || 0) + 1;
+    codeRefCount.set(code, count);
+    if (count === 1) emitKey('keydown', code, key);
+  }
+
+  function releaseCode(code, key) {
+    const count = (codeRefCount.get(code) || 0) - 1;
+    if (count <= 0) {
+      codeRefCount.delete(code);
+      emitKey('keyup', code, key);
+    } else {
+      codeRefCount.set(code, count);
+    }
+  }
+
+  function releasePointer(pointerId) {
+    const entry = activePointers.get(pointerId);
+    if (!entry) return;
+    activePointers.delete(pointerId);
+    entry.btn.classList.remove('is-down');
+    releaseCode(entry.code, entry.key);
+  }
+
+  document.querySelectorAll('#sfb-touch-controls .sfb-btn[data-code]').forEach((btn) => {
+    const code = btn.dataset.code;
+    const key = btn.dataset.key || code;
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      btn.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, { code, key, btn });
+      btn.classList.add('is-down');
+      pressCode(code, key);
+    });
+    const end = (e) => {
+      e.preventDefault();
+      releasePointer(e.pointerId);
+    };
+    btn.addEventListener('pointerup', end);
+    btn.addEventListener('pointercancel', end);
+    btn.addEventListener('lostpointercapture', (e) => releasePointer(e.pointerId));
+  });
+
+  // Virtual analog stick -> ArrowLeft/ArrowRight/ArrowUp/ArrowDown
+  const stick = document.getElementById('sfb-joystick');
+  const knob = document.getElementById('sfb-joystick-knob');
+  const DIR_CODES = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+  const heldDirs = new Set();
+  let stickPointerId = null;
+  let lastHorizDir = 'ArrowRight';
+  const maxRadius = 43;
+  const deadzone = 0.32;
+
+  function setDirections(nextDirs) {
+    if (nextDirs.has('ArrowLeft')) lastHorizDir = 'ArrowLeft';
+    else if (nextDirs.has('ArrowRight')) lastHorizDir = 'ArrowRight';
+    for (const code of DIR_CODES) {
+      const want = nextDirs.has(code);
+      const have = heldDirs.has(code);
+      if (want && !have) {
+        heldDirs.add(code);
+        pressCode(code, KEY_META[code]);
+      } else if (!want && have) {
+        heldDirs.delete(code);
+        releaseCode(code, KEY_META[code]);
+      }
+    }
+  }
+
+  function updateStick(clientX, clientY) {
+    const rect = stick.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    let dx = clientX - cx;
+    let dy = clientY - cy;
+    const dist = Math.hypot(dx, dy);
+    if (dist > maxRadius && dist > 0) {
+      dx = (dx / dist) * maxRadius;
+      dy = (dy / dist) * maxRadius;
+    }
+    knob.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+
+    const nx = dx / maxRadius;
+    const ny = dy / maxRadius;
+    const nextDirs = new Set();
+    if (nx <= -deadzone) nextDirs.add('ArrowLeft');
+    if (nx >= deadzone) nextDirs.add('ArrowRight');
+    if (ny <= -deadzone) nextDirs.add('ArrowUp');
+    if (ny >= deadzone) nextDirs.add('ArrowDown');
+    setDirections(nextDirs);
+  }
+
+  function resetStick() {
+    stickPointerId = null;
+    stick.classList.remove('is-active');
+    knob.style.transform = 'translate(0px, 0px)';
+    setDirections(new Set());
+  }
+
+  stick.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    stickPointerId = e.pointerId;
+    stick.setPointerCapture(e.pointerId);
+    stick.classList.add('is-active');
+    updateStick(e.clientX, e.clientY);
+  });
+  stick.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== stickPointerId) return;
+    e.preventDefault();
+    updateStick(e.clientX, e.clientY);
+  });
+  const endStick = (e) => {
+    if (e.pointerId !== stickPointerId) return;
+    e.preventDefault();
+    resetStick();
+  };
+  stick.addEventListener('pointerup', endStick);
+  stick.addEventListener('pointercancel', endStick);
+  stick.addEventListener('lostpointercapture', (e) => {
+    if (e.pointerId === stickPointerId) resetStick();
+  });
+
+  // Dash button: double-taps current horizontal direction within Input's double-tap window
+  const dashBtn = document.getElementById('sfb-dash-btn');
+  let dashBusy = false;
+  dashBtn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (dashBusy) return;
+    dashBusy = true;
+    dashBtn.classList.add('is-down');
+    const code = heldDirs.has('ArrowLeft')
+      ? 'ArrowLeft'
+      : heldDirs.has('ArrowRight')
+        ? 'ArrowRight'
+        : lastHorizDir;
+
+    emitKey('keydown', code, KEY_META[code]);
+    setTimeout(() => {
+      emitKey('keyup', code, KEY_META[code]);
+      setTimeout(() => {
+        emitKey('keydown', code, KEY_META[code]);
+        setTimeout(() => {
+          emitKey('keyup', code, KEY_META[code]);
+          if (heldDirs.has(code)) emitKey('keydown', code, KEY_META[code]);
+          dashBtn.classList.remove('is-down');
+          dashBusy = false;
+        }, 45);
+      }, 45);
+    }, 35);
+  });
+
+  window.addEventListener('blur', () => {
+    resetStick();
+    for (const id of [...activePointers.keys()]) releasePointer(id);
+    for (const code of [...codeRefCount.keys()]) emitKey('keyup', code, KEY_META[code] || code);
+    codeRefCount.clear();
+  });
+})();
+</script>
+<!-- SFB_TOUCH_END -->
+<!-- SFB_MOBILE_UI_START -->
+<style id="sfb-mobile-ui-styles">
+  @media (pointer: coarse), (max-width: 900px) {
+    #select:not(.hidden) {
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px !important;
+    }
+    #select .brand {
+      max-height: 44px !important;
+      width: auto !important;
+    }
+    #select #cards img,
+    #select #cards canvas {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+    #select .arena-pick,
+    #select #modes,
+    #select #stages,
+    #select #pack-pick {
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+    #select .key-hint,
+    #select #starts {
+      display: none !important;
+    }
+    body.sfb-menu-open #sfb-touch-controls {
+      display: none !important;
+    }
+  }
+</style>
+<script>
+(() => {
+  function syncMenuState() {
+    const sel = document.getElementById('select');
+    const pause = document.getElementById('pause');
+    const menuOpen = Boolean(
+      (sel && !sel.classList.contains('hidden')) ||
+      (pause && !pause.classList.contains('hidden'))
+    );
+    document.body.classList.toggle('sfb-menu-open', menuOpen);
+  }
+  const obs = new MutationObserver(syncMenuState);
+  obs.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('load', syncMenuState);
+  setInterval(syncMenuState, 500);
+})();
+</script>
+<!-- SFB_MOBILE_UI_END -->
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

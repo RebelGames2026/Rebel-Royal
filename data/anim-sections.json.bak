@@ -1,0 +1,3058 @@
+{
+ "shade": {
+  "jumpkick": {
+   "assetId": "053d6b7c-5760-4a19-963c-90ebee5924f9",
+   "label": "jump kick",
+   "taggedAt": "2026-08-29T22:14:31.140Z",
+   "sections": [
+    {
+     "name": "kick start",
+     "frames": [
+      13,
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick",
+     "frames": [
+      15,
+      16,
+      17
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "kick land",
+     "frames": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      26,
+      27,
+      28
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "crouch": {
+   "assetId": "705d74c2-883f-4e80-a32e-d5a41e8d6c70",
+   "label": "crouch",
+   "taggedAt": "2026-08-29T22:15:46.740Z",
+   "sections": [
+    {
+     "name": "crouch start",
+     "frames": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "crouch hold",
+     "frames": [
+      14
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jump": {
+   "assetId": "9d5f5733-9807-4a8d-b7b3-6bc6db8cd960",
+   "label": "jump",
+   "taggedAt": "2026-08-29T22:13:49.171Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump airbourne",
+     "frames": [
+      13,
+      14,
+      15,
+      16
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "land",
+     "frames": [
+      18,
+      19,
+      21,
+      23,
+      25,
+      27
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "13fc59a0-8da8-4ebb-8781-190500381f7c",
+   "label": "jump punch",
+   "taggedAt": "2026-08-29T22:15:06.839Z",
+   "sections": [
+    {
+     "name": "punch start",
+     "frames": [
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "punch airbourne",
+     "frames": [
+      15,
+      16,
+      17
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "land",
+     "frames": [
+      20,
+      21,
+      22,
+      23,
+      25,
+      26
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "cblock": {
+   "assetId": "9f949dde-3b25-4099-bf42-9a2452ffaffd",
+   "label": "crouched block",
+   "taggedAt": "2026-08-29T22:16:29.757Z",
+   "sections": [
+    {
+     "name": "enter crouched block",
+     "frames": [
+      1,
+      3,
+      4,
+      5
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "crouched block hold",
+     "frames": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    }
+   ]
+  },
+  "walk": {
+   "assetId": "f0db9833-e5f2-4d0e-92ed-58cf91d2f7ed",
+   "label": "walk",
+   "taggedAt": "2026-08-29T22:16:18.906Z",
+   "sections": [
+    {
+     "name": "walk start",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "block": {
+   "assetId": "7a9b76ca-6a99-427e-9591-bff2cb4949dc",
+   "label": "block",
+   "taggedAt": "2026-08-29T22:16:05.675Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "fang": {
+  "crouch": {
+   "assetId": "63ad0ed1-18a1-4561-9231-91711bee1ed0",
+   "label": "crouch",
+   "taggedAt": "2026-08-14T17:18:04.854Z",
+   "sections": [
+    {
+     "name": "crouch start",
+     "frames": [
+      0,
+      2,
+      4,
+      6,
+      7
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "crouch hold",
+     "frames": [
+      13
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "cblock": {
+   "assetId": "6ddac44e-2320-4fe3-9c6e-0e4f355b79b8",
+   "label": "crouched block",
+   "taggedAt": "2026-08-14T17:17:13.608Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      13,
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jump": {
+   "assetId": "9700d25f-4b22-4fed-b909-67409e7e076b",
+   "label": "jump",
+   "taggedAt": "2026-08-14T20:01:47.160Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      3,
+      4,
+      6,
+      7,
+      9,
+      11,
+      13,
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": true
+    },
+    {
+     "name": "jump middle",
+     "frames": [
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump end",
+     "frames": [
+      20,
+      21,
+      23,
+      26,
+      29
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": true
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "176b0d74-1ed5-4690-907e-5218113f5d34",
+   "label": "jump punch",
+   "taggedAt": "2026-08-14T18:16:56.183Z",
+   "sections": [
+    {
+     "name": "punch start and hold",
+     "frames": [
+      15,
+      16,
+      17,
+      18
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "land",
+     "frames": [
+      20,
+      21,
+      22,
+      23,
+      27
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "d2eeee24-27a2-4b7a-8d63-52b39de2d387",
+   "label": "jump kick",
+   "taggedAt": "2026-08-14T19:25:55.885Z",
+   "sections": [
+    {
+     "name": "jump kick start",
+     "frames": [
+      16,
+      17,
+      18
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump kick hold",
+     "frames": [
+      19
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump kick end",
+     "frames": [
+      20,
+      21,
+      22,
+      25
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "block": {
+   "assetId": "75c12313-8479-4175-b61f-6e775c6edc78",
+   "label": "block",
+   "taggedAt": "2026-08-14T17:18:42.454Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "nova": {
+  "block": {
+   "assetId": "a82621d1-2399-486a-a54b-be765d41c357",
+   "label": "block",
+   "taggedAt": "2026-08-29T02:45:06.672Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      0,
+      2,
+      3,
+      4
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    }
+   ]
+  },
+  "cblock": {
+   "assetId": "60337217-df1a-48ad-a008-c20d26b16c2e",
+   "label": "crouched block",
+   "taggedAt": "2026-08-29T02:42:07.260Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      0,
+      2,
+      8,
+      10,
+      11
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      12,
+      13,
+      14,
+      15
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    }
+   ]
+  },
+  "jump": {
+   "assetId": "bd589f01-ef0c-4c9b-8013-0a505aff89ff",
+   "label": "jump",
+   "taggedAt": "2026-08-14T23:02:51.162Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      9,
+      11,
+      13,
+      18,
+      20,
+      22
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump airbourne",
+     "frames": [
+      23,
+      24,
+      25
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "jump land",
+     "frames": [
+      28,
+      29,
+      35,
+      38,
+      45
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "21330fd8-f0f9-446b-8308-86fe05c7dc2b",
+   "label": "jump punch",
+   "taggedAt": "2026-08-15T03:19:01.633Z",
+   "sections": [
+    {
+     "name": "punch",
+     "frames": [
+      13,
+      14,
+      15,
+      16
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "land",
+     "frames": [
+      17,
+      18,
+      19,
+      25
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "307afe9a-e91c-4878-ac5b-a6a7d108e77f",
+   "label": "jump kick",
+   "taggedAt": "2026-08-14T23:02:38.149Z",
+   "sections": [
+    {
+     "name": "kick start",
+     "frames": [
+      15,
+      16
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick",
+     "frames": [
+      18
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick land",
+     "frames": [
+      20,
+      21,
+      22,
+      25,
+      29
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "shade-hurt": {
+  "jump": {
+   "assetId": "eeba931f-a470-4669-85d4-aedca280368d",
+   "label": "jump",
+   "taggedAt": "2026-08-29T22:16:55.073Z",
+   "sections": [
+    {
+     "name": "jump airbourne",
+     "frames": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "jump start",
+     "frames": [
+      12,
+      14,
+      15
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump land",
+     "frames": [
+      22,
+      23,
+      24,
+      27
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "29e0f16f-f443-4499-9906-55000c0c93fa",
+   "label": "jump kick",
+   "taggedAt": "2026-08-29T22:16:46.957Z",
+   "sections": [
+    {
+     "name": "kick",
+     "frames": [
+      15,
+      16,
+      17,
+      18
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "kick start",
+     "frames": [
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick land",
+     "frames": [
+      20,
+      21,
+      22,
+      25
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "4721cd3e-ee11-461b-a1e5-cc97578ee3e0",
+   "label": "jump punch",
+   "taggedAt": "2026-08-29T22:16:49.724Z",
+   "sections": [
+    {
+     "name": "punch start and hold",
+     "frames": [
+      16,
+      17,
+      18
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "land",
+     "frames": [
+      19,
+      20,
+      21,
+      23
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "crouch": {
+   "assetId": "b7235dd3-0415-4360-99cf-25cbe22180d8",
+   "label": "crouch",
+   "taggedAt": "2026-08-16T18:03:34.979Z",
+   "sections": [
+    {
+     "name": "crouch start",
+     "frames": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 10,
+     "fpsCustom": false
+    },
+    {
+     "name": "crouch hold",
+     "frames": [
+      10,
+      11
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": true
+    }
+   ]
+  },
+  "block": {
+   "assetId": "56d0f99c-f99d-4471-90e4-63809545c95c",
+   "label": "block",
+   "taggedAt": "2026-08-29T02:41:50.462Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      1,
+      2,
+      4,
+      7,
+      8
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": true
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      9,
+      10,
+      11
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": true
+    }
+   ]
+  },
+  "cblock": {
+   "assetId": "d6759cfa-5b6f-49c2-86b1-e97c3c6760e0",
+   "label": "crouched block",
+   "taggedAt": "2026-08-17T18:55:03.381Z",
+   "sections": [
+    {
+     "name": "start block",
+     "frames": [
+      0,
+      2,
+      3,
+      6,
+      7
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "hold block",
+     "frames": [
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    }
+   ]
+  },
+  "walk": {
+   "assetId": "0dabaac3-4840-404e-b389-9c90e87e71c7",
+   "label": "walk",
+   "taggedAt": "2026-08-29T02:41:55.551Z",
+   "sections": [
+    {
+     "name": "walk start",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 10,
+     "fpsCustom": false
+    },
+    {
+     "name": "walk loop",
+     "frames": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 10,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "jazz": {
+  "idle": {
+   "assetId": "4ba3d78b-bbc7-4093-8667-77b64d077cca",
+   "label": "Idle",
+   "taggedAt": "2026-08-20T23:58:03.495Z",
+   "sections": [
+    {
+     "name": "idle loop",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "walk": {
+   "assetId": "d035448c-38e1-444c-944c-c48d89fa158d",
+   "label": "walk",
+   "taggedAt": "2026-08-29T02:40:32.026Z",
+   "sections": [
+    {
+     "name": "walk start",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "walk loop",
+     "frames": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "crouch": {
+   "assetId": "ee8e2765-41cd-4f40-8c62-ddb24489980f",
+   "label": "crouch",
+   "taggedAt": "2026-08-21T00:03:46.706Z",
+   "sections": [
+    {
+     "name": "crouch start",
+     "frames": [
+      8,
+      9,
+      11
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "crouch hold",
+     "frames": [
+      12,
+      13,
+      14
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    }
+   ]
+  },
+  "block": {
+   "assetId": "a7ad8ba0-64c4-4935-aad3-e398f65decd8",
+   "label": "block",
+   "taggedAt": "2026-08-21T00:03:57.429Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      0,
+      2,
+      3,
+      4
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "cblock": {
+   "assetId": "e07a9f95-d24c-45c1-b3ee-2d69576f026e",
+   "label": "crouched block",
+   "taggedAt": "2026-08-21T00:05:07.390Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      4,
+      5,
+      6
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jump": {
+   "assetId": "29877649-adc3-4ef4-ad7a-23e17f6c1d10",
+   "label": "jump",
+   "taggedAt": "2026-08-29T02:40:13.646Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      5,
+      6,
+      14,
+      15,
+      16
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump loop",
+     "frames": [
+      17,
+      18,
+      19,
+      20
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "jump land",
+     "frames": [
+      21,
+      22,
+      23,
+      24,
+      28
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "e659ba6d-3a5d-4079-aaec-aaca445c2f49",
+   "label": "jump punch",
+   "taggedAt": "2026-08-29T02:40:16.016Z",
+   "sections": [
+    {
+     "name": "punch start",
+     "frames": [
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "punch",
+     "frames": [
+      15,
+      16,
+      17,
+      18
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "punch land",
+     "frames": [
+      20,
+      21,
+      22,
+      23,
+      28
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "8d106546-e7f5-4b8a-8a38-78862b1c7f6a",
+   "label": "jump kick",
+   "taggedAt": "2026-08-29T02:40:21.949Z",
+   "sections": [
+    {
+     "name": "kick start",
+     "frames": [
+      15,
+      16
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick",
+     "frames": [
+      17,
+      18
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "kick land",
+     "frames": [
+      19,
+      20,
+      21,
+      23,
+      26
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "ckick": {
+   "assetId": "053a4def-613b-4c05-a300-1489c0ed0b80",
+   "label": "crouched kick",
+   "taggedAt": "2026-08-29T02:40:37.349Z",
+   "sections": [
+    {
+     "name": "kick",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "vesper": {
+  "idle": {
+   "assetId": "227a867c-b289-4dee-818c-81ab22f965ff",
+   "label": "Idle",
+   "taggedAt": "2026-08-20T23:50:53.436Z",
+   "sections": [
+    {
+     "name": "idle loop",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "walk": {
+   "assetId": "4558411e-3c08-4859-8d8b-4e5d2d0e8268",
+   "label": "walk",
+   "taggedAt": "2026-08-29T02:40:05.243Z",
+   "sections": [
+    {
+     "name": "walk start",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "walk loop",
+     "frames": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "crouch": {
+   "assetId": "e5d39e59-a939-4e24-822d-7c5b0e0757f2",
+   "label": "crouch",
+   "taggedAt": "2026-08-20T23:52:28.388Z",
+   "sections": [
+    {
+     "name": "crouch start",
+     "frames": [
+      0,
+      4,
+      6,
+      7,
+      9,
+      12
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "crouch hold",
+     "frames": [
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "cblock": {
+   "assetId": "e073fea3-0a05-4bcd-96c6-1b384b6bfb88",
+   "label": "crouched block",
+   "taggedAt": "2026-08-24T17:59:29.162Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      13
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "block": {
+   "assetId": "bae9028c-3d9b-4224-9f25-f46edf7e4f5b",
+   "label": "block",
+   "taggedAt": "2026-08-20T23:49:54.305Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      10,
+      12,
+      13,
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      15
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    }
+   ]
+  },
+  "jump": {
+   "assetId": "4858a324-19ee-4526-970f-7c2317ab42d4",
+   "label": "jump",
+   "taggedAt": "2026-08-24T17:47:55.500Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      7,
+      9,
+      11,
+      12,
+      13,
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump loop",
+     "frames": [
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "jump land",
+     "frames": [
+      20,
+      21,
+      22,
+      24,
+      27,
+      29
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "beda6fdd-bacf-42bd-973b-2faa41cbd34a",
+   "label": "jump punch",
+   "taggedAt": "2026-08-24T17:49:20.751Z",
+   "sections": [
+    {
+     "name": "jump punch start",
+     "frames": [
+      13,
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump punch loop",
+     "frames": [
+      15,
+      16
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "jump punch land",
+     "frames": [
+      17,
+      19,
+      21,
+      23,
+      27,
+      28
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "5b2da875-1b9c-4f6a-a338-e419d6ad6b4b",
+   "label": "jump kick",
+   "taggedAt": "2026-08-24T17:49:35.904Z",
+   "sections": [
+    {
+     "name": "jump kick start",
+     "frames": [
+      15,
+      16
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump kick loop",
+     "frames": [
+      17,
+      18,
+      19
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "jump kick land",
+     "frames": [
+      21,
+      22,
+      24,
+      27
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "jessica": {
+  "block": {
+   "assetId": "108c3ba1-88f6-4c8c-af63-3efbd93911cb",
+   "label": "block",
+   "taggedAt": "2026-08-29T02:36:27.460Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      3,
+      5,
+      6,
+      7
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      8
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "crouch": {
+   "assetId": "6f2eb39e-07a9-40ae-9d06-8a51e7e1d520",
+   "label": "crouch",
+   "taggedAt": "2026-08-29T02:26:28.720Z",
+   "sections": [
+    {
+     "name": "crouch start",
+     "frames": [
+      4,
+      6,
+      7,
+      9,
+      12
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "crouch loop",
+     "frames": [
+      12
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jump": {
+   "assetId": "8130b8a4-b5d5-4504-9f6f-63a9b58dd620",
+   "label": "jump",
+   "taggedAt": "2026-08-29T02:24:23.687Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      2,
+      5,
+      8,
+      9,
+      10,
+      11
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump look",
+     "frames": [
+      12,
+      13,
+      14
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "jump land",
+     "frames": [
+      16,
+      18,
+      19,
+      21,
+      24,
+      26
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "53d2185f-b4e4-481a-bfb0-be70553696eb",
+   "label": "jump kick",
+   "taggedAt": "2026-08-30T04:50:59.653Z",
+   "sections": [
+    {
+     "name": "kick start",
+     "frames": [
+      14,
+      15
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick",
+     "frames": [
+      16,
+      17
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "land",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      26
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "15e1309e-ad33-4167-9f3a-1ec0260ba85a",
+   "label": "jump punch",
+   "taggedAt": "2026-08-30T05:13:17.547Z",
+   "sections": [
+    {
+     "name": "punch",
+     "frames": [
+      14,
+      15,
+      16
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "punch land",
+     "frames": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      26
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "loba": {
+  "jump": {
+   "assetId": "5df3894b-bd46-4995-8855-99dba1040176",
+   "label": "jump",
+   "taggedAt": "2026-08-29T02:20:38.069Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      5,
+      6,
+      8,
+      12,
+      13,
+      14,
+      15
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump airbourne",
+     "frames": [
+      16,
+      17,
+      18
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "jump land",
+     "frames": [
+      21,
+      22,
+      23,
+      24,
+      27,
+      29,
+      30
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "a6765c99-db60-4366-896e-1574377030ae",
+   "label": "jump kick",
+   "taggedAt": "2026-08-29T02:20:14.582Z",
+   "sections": [
+    {
+     "name": "kick",
+     "frames": [
+      14,
+      15,
+      16
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "land",
+     "frames": [
+      22,
+      23,
+      24,
+      25,
+      27,
+      28
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick start",
+     "frames": [
+      13
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "15ab476f-8e02-423b-a339-5ff157f4bd2c",
+   "label": "jump punch",
+   "taggedAt": "2026-08-29T02:20:28.232Z",
+   "sections": [
+    {
+     "name": "punch start",
+     "frames": [
+      12,
+      13
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "punch",
+     "frames": [
+      15
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "land",
+     "frames": [
+      16,
+      18,
+      20,
+      21,
+      22,
+      23
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "viper": {
+  "walk": {
+   "assetId": "46afc175-ed7d-4119-afd4-6a58faa93117",
+   "label": "walk",
+   "taggedAt": "2026-08-29T20:54:09.542Z",
+   "sections": [
+    {
+     "name": "walk start",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "walk loop",
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "crouch": {
+   "assetId": "c95f38e3-748c-4c0a-a60d-55919612e4c3",
+   "label": "crouch",
+   "taggedAt": "2026-08-29T20:53:27.613Z",
+   "sections": [
+    {
+     "name": "crouch start",
+     "frames": [
+      2,
+      4,
+      5,
+      6
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "crouch hold",
+     "frames": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "block": {
+   "assetId": "f88d5f98-7ff3-4d01-8f40-782179664cf3",
+   "label": "block",
+   "taggedAt": "2026-08-29T20:53:51.575Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      6
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "cblock": {
+   "assetId": "6aa317c7-1741-442e-87d9-da6ea540f403",
+   "label": "crouched block",
+   "taggedAt": "2026-08-29T20:52:35.512Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jump": {
+   "assetId": "4abdf273-7dfe-45a3-9942-ddbd781291b1",
+   "label": "jump",
+   "taggedAt": "2026-08-29T20:50:44.726Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      5,
+      6,
+      7,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "airbourne",
+     "frames": [
+      19,
+      20
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick land",
+     "frames": [
+      21,
+      23,
+      25,
+      28,
+      31
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "0c52a39d-8c96-4937-b07a-e65bec4dd7a1",
+   "label": "jump kick",
+   "taggedAt": "2026-08-29T20:49:56.236Z",
+   "sections": [
+    {
+     "name": "kick start",
+     "frames": [
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick",
+     "frames": [
+      15,
+      16
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "kick land",
+     "frames": [
+      17,
+      18,
+      19,
+      20,
+      24
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "16a6d7cc-86d6-4924-ba2f-d1d847b7dfbb",
+   "label": "jump punch",
+   "taggedAt": "2026-08-29T20:49:22.447Z",
+   "sections": [
+    {
+     "name": "punch",
+     "frames": [
+      17
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "punch land",
+     "frames": [
+      21,
+      22,
+      24,
+      26,
+      28
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "coral": {
+  "cblock": {
+   "assetId": "7f40f932-c1f7-4882-872e-898ddcfff903",
+   "label": "crouched block",
+   "taggedAt": "2026-08-29T21:14:37.988Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jump": {
+   "assetId": "9d16f29e-4909-4aac-b964-fc69cc4c420f",
+   "label": "jump",
+   "taggedAt": "2026-08-29T21:35:58.650Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      4,
+      7,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump airbourne",
+     "frames": [
+      19,
+      20,
+      21,
+      22
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump land",
+     "frames": [
+      24,
+      25,
+      26,
+      27,
+      29,
+      33,
+      35
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "a0ac86df-e30b-464d-8b7b-f36a2b8ba580",
+   "label": "jump kick",
+   "taggedAt": "2026-08-29T21:34:43.965Z",
+   "sections": [
+    {
+     "name": "kick start",
+     "frames": [
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick",
+     "frames": [
+      15,
+      16,
+      17
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "kick land",
+     "frames": [
+      18,
+      19,
+      20,
+      21,
+      23,
+      25,
+      28
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "df4706ce-87cc-4755-9beb-9abf93c3d52d",
+   "label": "jump punch",
+   "taggedAt": "2026-08-29T21:35:16.983Z",
+   "sections": [
+    {
+     "name": "punch",
+     "frames": [
+      17
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "land",
+     "frames": [
+      20,
+      22,
+      23,
+      25,
+      28
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ },
+ "malibu": {
+  "walk": {
+   "assetId": "1e3cc59f-b4fe-4fb4-9ea2-4e5b2d5a633c",
+   "label": "walk",
+   "taggedAt": "2026-08-31T03:45:13.226Z",
+   "sections": [
+    {
+     "name": "walk start",
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "walk loop",
+     "frames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "crouch": {
+   "assetId": "2e9c2e95-0c65-489d-9b14-1d9ee2b0e203",
+   "label": "crouch",
+   "taggedAt": "2026-08-31T03:44:23.177Z",
+   "sections": [
+    {
+     "name": "crouch start",
+     "frames": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "crouch hold",
+     "frames": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "block": {
+   "assetId": "b8486fc3-3ab7-4b81-ac8d-e7929d8f5287",
+   "label": "block",
+   "taggedAt": "2026-08-31T03:44:55.878Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      1,
+      4,
+      5,
+      9,
+      10,
+      11
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      12,
+      13
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "cblock": {
+   "assetId": "8b5da9d4-5261-4cda-8d7f-2e32f067810a",
+   "label": "crouched block",
+   "taggedAt": "2026-08-31T03:42:31.130Z",
+   "sections": [
+    {
+     "name": "block start",
+     "frames": [
+      1,
+      3,
+      7,
+      9,
+      10
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "block hold",
+     "frames": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jump": {
+   "assetId": "bcef0f8b-a5db-435c-81f3-653063ddd630",
+   "label": "jump",
+   "taggedAt": "2026-08-31T03:46:05.018Z",
+   "sections": [
+    {
+     "name": "jump start",
+     "frames": [
+      2,
+      3,
+      4,
+      5,
+      11,
+      12,
+      13,
+      14
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "jump",
+     "frames": [
+      15,
+      16,
+      17
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "land",
+     "frames": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumpkick": {
+   "assetId": "79d262a1-1212-4742-b9f2-713b5287d5e7",
+   "label": "jump kick",
+   "taggedAt": "2026-08-31T03:40:37.642Z",
+   "sections": [
+    {
+     "name": "kick start",
+     "frames": [
+      15
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "kick",
+     "frames": [
+      16,
+      17,
+      18
+     ],
+     "pingPong": true,
+     "reverse": true,
+     "loop": true,
+     "fps": 5,
+     "fpsCustom": true
+    },
+    {
+     "name": "land",
+     "frames": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      28,
+      30
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  },
+  "jumppunch": {
+   "assetId": "5b173942-e97a-4a5c-8078-ad86739f95e8",
+   "label": "jump punch",
+   "taggedAt": "2026-08-31T03:45:47.743Z",
+   "sections": [
+    {
+     "name": "punch",
+     "frames": [
+      15
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    },
+    {
+     "name": "land",
+     "frames": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+     ],
+     "pingPong": false,
+     "reverse": false,
+     "loop": false,
+     "fps": 15,
+     "fpsCustom": false
+    }
+   ]
+  }
+ }
+}

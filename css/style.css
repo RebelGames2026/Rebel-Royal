@@ -1,0 +1,837 @@
+/* STREET BABE - arcade shell around a fixed 1344x576 canvas. */
+
+:root {
+  --gold: #f6e4a8;
+  --ink: #12061c;
+  /*
+   * The admin strip's height, taken out of the window before the arena is sized.
+   * Everything that measures itself against the arena reads it from here, and
+   * ADMIN_H in js/game.js is the same number for the canvas side.
+   */
+  /* Starts at zero to match `adminOpen` in js/game.js, which opens the strip
+     when a fight starts and closes it again on the select screen. */
+  --admin-h: 0px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #08040f;
+  color: #fff;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+/*
+ * The game fills the window. It is a fixed 21:9 shape - the crowd, the ledges
+ * and the props are all placed in those coordinates - so js/game.js centres the
+ * largest 21:9 box that fits and fills the leftover bands from the backdrop's
+ * own edge. Cropping to fill instead would take about 100 world px off each side
+ * on a 16:9 display, and BOUNDS.left is 110: a cornered fighter would be half
+ * off the screen.
+ */
+#frame, #stage-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+#stage-wrap { line-height: 0; }
+
+/*
+ * The canvas is the window. The 21:9 arena is centred inside it by the transform
+ * in js/game.js, which also fills the leftover bands from the backdrop's own
+ * edge - so there is no CSS scaling of the bitmap and nothing to letterbox here.
+ */
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #04020a;
+}
+
+/* ------------------------------------------------------------- overlays --- */
+
+.overlay {
+  /*
+   * Sized to the arena rather than to the window - the same 21:9 box js/game.js
+   * centres the world in. Everything inside is laid out as a share of that
+   * height, so letting it take the full window instead would scale the logo and
+   * the cards up past the room they have and clip them.
+   */
+  position: absolute;
+  /* Centred on the arena band, not the window - the admin strip has taken the
+     bottom of the window and the canvas centres the 21:9 box in what's left. */
+  top: calc((100vh - var(--admin-h)) / 2);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, calc((100vh - var(--admin-h)) * 2.3333));
+  height: min(calc(100vh - var(--admin-h)), calc(100vw / 2.3333));
+  /* The arena's own height, for the type and spacing inside to size against.
+     Percentages only work for the blocks; text needs a length. */
+  --arena-h: min(calc(100vh - var(--admin-h)), calc(100vw / 2.3333));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1.1%, 10px);
+  padding: 8px;
+  /* The overlay is exactly as tall as the arena, so everything in it is sized as
+     a share of that height rather than in viewport units. */
+  overflow: hidden;
+  /* #stage-wrap zeroes line-height to kill the canvas's inline gap; without this
+     the overlay inherits it and every line of text lands on the one above. */
+  line-height: 1.45;
+  background: radial-gradient(ellipse at center, rgba(26, 8, 40, 0.86), rgba(4, 2, 10, 0.97));
+  backdrop-filter: blur(3px);
+  z-index: 5;
+}
+
+.overlay.hidden { display: none; }
+
+/* ------------------------------------------------------------- loading ---- */
+
+.boot-track {
+  width: min(420px, 60vw);
+  height: 12px;
+  border: 2px solid var(--gold);
+  background: rgba(10, 4, 20, 0.7);
+}
+
+#boot-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffd24a, #ff6a2a);
+  transition: width 0.15s ease-out;
+}
+
+.boot-note { margin: 0; opacity: 0.7; letter-spacing: 2px; font-size: 13px; }
+.boot-error { color: #ff8080; padding: 20px; text-align: center; }
+
+/* -------------------------------------------------------------- select --- */
+
+/*
+ * The select screen is dressed with generated art: a logo, an ornate hollow
+ * frame per fighter, a metal plate behind each mode button and a slab behind the
+ * controls. All four were generated on green and keyed with Corridor Key, so
+ * they are real transparent PNGs and sit on the arena without a seam.
+ */
+
+.brand {
+  max-height: 16%;
+  max-width: 38%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.75));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/*
+ * The picker is the genre's own layout: the fighter you are on shown big at the
+ * left, her opponent big at the right, and the roster in a strip between them.
+ * One row, three columns, nothing stacked and nothing overlapping.
+ */
+.pick {
+  display: grid;
+  /* The middle has to hold the whole roster on one row - a strip that wraps
+     3-and-2 reads as an accident rather than a layout. */
+  grid-template-columns: 0.8fr minmax(0, 2.2fr) 0.8fr;
+  align-items: stretch;
+  gap: clamp(10px, 2%, 34px);
+  width: 100%;
+  padding: 0 clamp(8px, 1.5%, 30px);
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.pick-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5%;
+  min-height: 0;
+}
+
+/* The big portrait. It carries the height; the plate under it is content-sized. */
+.pick-art {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.pick-art img,
+.pick-art canvas {
+  max-height: 100%;
+  max-width: 92%;
+  /* The bust is a canvas at its own pixel size, so it has to be told to fill the
+     plate; an <img> would have scaled itself down into it. */
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.7))
+          drop-shadow(0 0 26px rgba(255, 140, 230, 0.18));
+}
+
+/* Facing each other across the roster, the way a versus screen should read. */
+.pick-p2 .pick-art img,
+.pick-p2 .pick-art canvas,
+.pick-p2 .pick-art-mystery { transform: scaleX(-1); }
+
+/*
+ * The opponent is drawn at random when the match starts, so there is nothing
+ * honest to show here - a silhouette says "someone, not yet decided" rather
+ * than promising a fighter we haven't picked.
+ */
+.pick-art-mystery {
+  align-items: center;
+}
+
+/*
+ * The opponent side swaps between the two. `.unknown` is on until a fighter is
+ * actually hovered, so the "?" only ever stands in for a genuinely undecided
+ * pick - once you're looking at someone, you see them.
+ */
+#pick-art-wrap-p2 canvas { display: none; }
+#pick-art-wrap-p2 span { display: none; }
+#pick-art-wrap-p2.unknown { align-items: center; }
+#pick-art-wrap-p2.unknown span { display: block; }
+#pick-art-wrap-p2:not(.unknown) { align-items: flex-end; }
+#pick-art-wrap-p2:not(.unknown) canvas { display: block; }
+
+/*
+ * The Random card sits in the roster like any other fighter, so choosing "let
+ * the game decide" is a pick you make rather than a setting you toggle.
+ */
+.card-art-random {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.card-art-random span {
+  font-size: clamp(28px, calc(var(--arena-h) * 0.09), 64px);
+  font-weight: 800;
+  color: rgba(246, 228, 168, 0.5);
+  text-shadow: 0 0 18px rgba(255, 140, 230, 0.35);
+}
+
+/* Undo the fighter pick and go back to the first stage. */
+.pick-back {
+  align-self: center;
+  margin: 0;
+  padding: 3px 12px;
+  font: inherit;
+  font-size: clamp(9px, calc(var(--arena-h) * 0.016), 12px);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(20, 8, 30, 0.7);
+  border: 1px solid rgba(246, 228, 168, 0.4);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.pick-back:hover { background: rgba(52, 20, 66, 0.9); }
+.pick-back.hidden { display: none; }
+
+.pick-art-mystery span {
+  font-size: clamp(90px, calc(var(--arena-h) * 0.52), 400px);
+  font-weight: 800;
+  line-height: 0.9;
+  color: rgba(246, 228, 168, 0.16);
+  text-shadow: 0 0 60px rgba(255, 140, 230, 0.3);
+  user-select: none;
+}
+
+.pick-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 1.4% 4%;
+  background: linear-gradient(to top, rgba(10, 4, 20, 0.92), rgba(10, 4, 20, 0.35));
+  border-top: 2px solid rgba(246, 228, 168, 0.5);
+}
+
+.pick-label {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: clamp(8px, calc(var(--arena-h) * 0.014), 11px);
+  color: rgba(246, 228, 168, 0.7);
+}
+
+.pick-name {
+  letter-spacing: 3px;
+  font-size: clamp(15px, calc(var(--arena-h) * 0.042), 34px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff3cd;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.8), 0 0 18px rgba(255, 140, 230, 0.5);
+  white-space: nowrap;
+}
+
+.pick-tag {
+  font-size: clamp(9px, calc(var(--arena-h) * 0.018), 14px);
+  color: var(--gold);
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.pick-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, calc(var(--arena-h) * 0.02), 18px);
+  min-height: 0;
+}
+
+.select-hint {
+  margin: 0;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: clamp(9px, calc(var(--arena-h) * 0.017), 13px);
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(255, 120, 220, 0.45);
+}
+
+/*
+ * The roster strip. It wraps rather than shrinking to nothing, so a sixth
+ * fighter drops onto a second row instead of squeezing the other five.
+ */
+/*
+ * The roster strip. It wraps rather than overflowing, so a sixth fighter drops
+ * onto a second row instead of squeezing the other five.
+ *
+ * The gap is deliberately not a percentage: this box is shrink-to-fit inside a
+ * centred column, and a browser resolves a percentage gap to zero while working
+ * out intrinsic width. It sized itself for five cards and no gaps, then wrapped
+ * the moment the real gaps appeared. `width: 100%` takes the guessing out of it.
+ */
+#cards {
+  --gap: clamp(6px, 0.85vw, 16px);
+  /* How many fighters there are, set by showSelect. The cards size themselves
+     off it so the roster always lands on one row - see .card. */
+  --roster: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  justify-content: center;
+  align-content: center;
+  width: 100%;
+  min-height: 0;
+  flex: 0 1 auto;
+}
+
+.card {
+  --accent: var(--gold);
+  position: relative;
+  /*
+   * Whichever is smaller: a comfortable size, or the share of the row that lets
+   * the whole roster fit on one line. Deriving it from `--roster` rather than
+   * picking a number means adding a fighter shrinks the strip instead of
+   * wrapping one card onto a second row on its own.
+   */
+  width: min(
+    calc((100% - (var(--roster) - 1) * var(--gap)) / var(--roster)),
+    calc(clamp(76px, calc(var(--arena-h) * 0.26), 214px) * 1744 / 2336)
+  );
+  height: auto;
+  aspect-ratio: 1744 / 2336;      /* the frame art's own proportions */
+  flex: 0 0 auto;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+/* The frame sits over the portrait, but under the nameplate text. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("../assets/ui/frame.png") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.card:hover, .card:focus-visible {
+  transform: translateY(-7px) scale(1.04);
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.6))
+          drop-shadow(0 0 12px rgba(255, 140, 230, 0.55));
+  outline: none;
+  z-index: 3;
+}
+
+/* Inset to the frame's opening so the fighter never covers the border art. */
+.card-art {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 8%;
+  bottom: 21%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 62%, rgba(255, 190, 90, 0.2), rgba(16, 6, 28, 0.9) 72%);
+}
+
+.card-art img {
+  max-width: 88%;
+  max-height: 96%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+/* Sits on the frame's nameplate, above the frame art. */
+.card-name {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  /* Centred on the frame art's bronze nameplate, which sits a little above the
+     bottom edge - at the smaller strip size 5% put the baseline on the border. */
+  bottom: 7.5%;
+  font-size: clamp(8px, calc(var(--arena-h) * 0.0145), 12px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  /* Bright on the bronze nameplate - dark ink on dark metal just reads muddy. */
+  color: #fff3cd;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 7px rgba(0, 0, 0, 0.8);
+}
+
+/*
+ * The tagline belongs on the big plate at the side, not repeated under every
+ * thumbnail - but it stays in the card's markup as the roster's own copy of the
+ * data, which is what the roster checks in tools/test-moves.mjs read.
+ */
+.card-tag { display: none; }
+
+#modes { display: flex; gap: clamp(14px, 2.4%, 26px); }
+
+/* The plate is the button; the label rides on its blank centre. */
+#modes button {
+  position: relative;
+  width: clamp(118px, calc(var(--arena-h) * 0.23), 176px);
+  aspect-ratio: 1954 / 546;
+  padding: 0;
+  background: url("../assets/ui/button.png") center / 100% 100% no-repeat;
+  border: none;
+  color: #3a1c04;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: clamp(10px, calc(var(--arena-h) * 0.021), 15px);
+  cursor: pointer;
+  filter: saturate(0.55) brightness(0.72);
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+
+#modes button span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 0 rgba(255, 240, 190, 0.5);
+}
+
+#modes button:hover { filter: saturate(0.8) brightness(0.9); }
+
+#modes button.active {
+  filter: none;
+  transform: translateY(-2px);
+}
+
+/*
+ * Which backdrop you fight on. Plain text toggles rather than more of the metal
+ * plate art - two rows of plates under the roster would compete with the roster.
+ */
+.arena-pick {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1vw, 14px);
+}
+
+.arena-label {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: clamp(7px, calc(var(--arena-h) * 0.012), 10px);
+  color: rgba(246, 228, 168, 0.55);
+}
+
+#stages { display: flex; gap: clamp(4px, 0.6vw, 10px); }
+
+#stages button,
+#starts button {
+  padding: 0.35em 0.9em;
+  background: rgba(10, 4, 20, 0.55);
+  border: 1px solid rgba(246, 228, 168, 0.28);
+  border-radius: 3px;
+  color: #cbbcd6;
+  font: inherit;
+  font-size: clamp(8px, calc(var(--arena-h) * 0.0145), 12px);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+#stages button:hover,
+#starts button:hover { color: #fff; border-color: rgba(246, 228, 168, 0.6); }
+
+#stages button.active,
+#starts button.active {
+  background: rgba(246, 228, 168, 0.16);
+  border-color: var(--gold);
+  color: #fff3cd;
+  text-shadow: 0 0 10px rgba(255, 140, 230, 0.5);
+}
+
+/* One dim line. The full control list lives in the README, not over the art. */
+.key-hint {
+  margin: 0;
+  font-size: clamp(8px, calc(var(--arena-h) * 0.013), 11px);
+  color: #cbbcd6;
+  opacity: 0.55;
+  text-align: center;
+}
+
+.key-hint b {
+  display: inline-block;
+  min-width: 15px;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: 1px solid rgba(246, 228, 168, 0.35);
+  border-radius: 3px;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------- move tester --- */
+
+/*
+ * One button per animation. Dev chrome for watching clips on their own, so it is
+ * hidden unless B asks for it, and it floats over the bottom of the arena rather
+ * than taking a strip of the window away from the game.
+ */
+#actionbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* Clear of the admin strip. */
+  bottom: var(--admin-h);
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 6px 4px 10px;
+  background: linear-gradient(to top, rgba(8, 4, 15, 0.94), rgba(8, 4, 15, 0.62));
+}
+
+#actionbar.hidden { display: none; }
+
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 74px;
+  padding: 4px 2px 3px;
+  background: linear-gradient(180deg, rgba(38, 14, 54, 0.95), rgba(14, 6, 24, 0.95));
+  border: 1px solid rgba(246, 228, 168, 0.28);
+  border-radius: 5px;
+  color: #efe3f6;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.1s ease, background 0.1s ease;
+}
+
+.action:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+/* Previews only pose the fighter, so they read as the quieter set. */
+.action-preview { opacity: 0.82; }
+.action-preview .action-name { color: #cbbcd6; }
+
+.action.fired {
+  background: linear-gradient(180deg, #ffd24a, #f0821f);
+  border-color: #fff2c0;
+  transform: translateY(1px);
+}
+
+.action.fired .action-name, .action.fired .action-key { color: #2a0a24; }
+
+.action-icon {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.action-name {
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.action-key {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  opacity: 0.62;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------- admin strip --- */
+
+/*
+ * Sits in the band under the arena rather than over it: js/game.js reserves
+ * ADMIN_H of window height before working out the 21:9 box, so nothing here ever
+ * covers the fight. That band used to be filled with the backdrop's own last row
+ * of pixels stretched downwards.
+ */
+#adminbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--admin-h);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background: linear-gradient(180deg, #0d0619, #06030d);
+  border-top: 1px solid rgba(246, 228, 168, 0.3);
+}
+
+#adminbar.hidden { display: none; }
+
+.admin-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* The arena list is the one that can overflow, so it is the one allowed to. */
+.admin-arenas { flex: 0 1 auto; min-width: 0; }
+
+.admin-label {
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(246, 228, 168, 0.6);
+}
+
+.admin-row {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.admin-stage {
+  padding: 5px 9px;
+  background: linear-gradient(180deg, rgba(38, 14, 54, 0.95), rgba(14, 6, 24, 0.95));
+  border: 1px solid rgba(246, 228, 168, 0.26);
+  border-radius: 5px;
+  color: #efe3f6;
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.admin-stage:hover { border-color: var(--gold); }
+
+.admin-stage.active {
+  background: linear-gradient(180deg, #ffd24a, #f0821f);
+  border-color: #fff2c0;
+  color: #2a0a24;
+}
+
+/* Portraits are framed head-first: the art is full-body, so anchoring the crop
+   to the top is what makes six of them legible at this size. */
+.admin-face {
+  width: 37px;
+  height: 46px;
+  padding: 0;
+  overflow: hidden;
+  background: #1b0c28;
+  border: 1px solid rgba(246, 228, 168, 0.26);
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.1s ease, border-color 0.1s ease, transform 0.1s ease;
+}
+
+.admin-face img {
+  width: 100%;
+  height: 100%;
+  /* The art is a full-body figure roughly twice as tall as it is wide, so cover
+     crops vertically - anchor near the top and the crop lands on head and
+     shoulders, which is the only part legible at this size. */
+  object-fit: cover;
+  object-position: 50% 4%;
+  display: block;
+  pointer-events: none;
+}
+
+.admin-face:hover { opacity: 1; transform: translateY(-2px); }
+
+.admin-face.active {
+  opacity: 1;
+  border-color: var(--accent, var(--gold));
+  box-shadow: 0 0 0 1px var(--accent, var(--gold));
+}
+
+/* ---------------------------------------------------------------- tuning --- */
+/* Live tuning panel (T). Sits over the arena, right-hand side. */
+
+#tuning {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  width: 374px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 5, 20, 0.96);
+  border: 1px solid rgba(246, 228, 168, 0.36);
+  border-radius: 7px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  font-size: 11px;
+  z-index: 40;
+}
+
+#tuning.hidden { display: none; }
+
+#tuning header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-bottom: 1px solid rgba(246, 228, 168, 0.22);
+}
+
+.tune-title {
+  flex: 1;
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+#tuning button {
+  background: rgba(246, 228, 168, 0.1);
+  border: 1px solid rgba(246, 228, 168, 0.3);
+  border-radius: 4px;
+  color: var(--gold);
+  font: inherit;
+  cursor: pointer;
+  padding: 2px 7px;
+}
+
+#tuning button:hover:not(:disabled) { background: rgba(246, 228, 168, 0.24); }
+#tuning button:disabled { opacity: 0.25; cursor: default; }
+
+.tune-close { line-height: 1; padding: 1px 7px 3px; font-size: 14px; }
+
+.tune-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 9px 10px;
+}
+
+.tune-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 5px;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #cbbcd6;
+  text-transform: uppercase;
+}
+
+.tune-group h3 span { flex: 1; }
+.tune-group-reset { font-size: 9px; letter-spacing: 1px; opacity: 0.75; }
+
+.tune-row {
+  display: grid;
+  grid-template-columns: 96px 1fr 54px 24px 36px 22px;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 3px;
+  border-radius: 3px;
+}
+
+/* A row that no longer matches the code says so. */
+.tune-row.modified {
+  background: rgba(255, 178, 72, 0.13);
+  box-shadow: inset 2px 0 0 #ffb648;
+}
+
+.tune-label {
+  color: #efe3f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tune-slider { width: 100%; accent-color: #ffb648; }
+
+.tune-num {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(246, 228, 168, 0.22);
+  border-radius: 3px;
+  color: #fff;
+  font: inherit;
+  padding: 1px 3px;
+  text-align: right;
+}
+
+.tune-unit { color: #8d7f99; font-size: 9px; }
+
+/* The value the code ships with - always on screen, next to its own reset. */
+.tune-def {
+  color: #7fd8a6;
+  font-size: 9px;
+  text-align: right;
+  opacity: 0.85;
+}
+
+.tune-reset { padding: 0 4px; line-height: 1.4; }
+
+.tune-foot {
+  padding: 6px 9px;
+  border-top: 1px solid rgba(246, 228, 168, 0.18);
+  color: #8d7f99;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.tune-glyph { color: var(--gold); }

@@ -1,0 +1,204 @@
+{
+  "props": [
+    {
+      "id": "boat",
+      "file": "assets/props/atlas/boat.png",
+      "cols": 1,
+      "rows": 1,
+      "count": 1,
+      "frameW": 344,
+      "frameH": 150,
+      "fps": 1
+    },
+    {
+      "id": "gull",
+      "file": "assets/props/atlas/gull.png",
+      "cols": 1,
+      "rows": 1,
+      "count": 1,
+      "frameW": 256,
+      "frameH": 90,
+      "fps": 1
+    },
+    {
+      "id": "bats",
+      "file": "assets/props/atlas/bats.png",
+      "cols": 8,
+      "rows": 5,
+      "count": 37,
+      "frameW": 137,
+      "frameH": 96,
+      "fps": 19
+    },
+    {
+      "id": "owl",
+      "file": "assets/props/atlas/owl.png",
+      "cols": 8,
+      "rows": 5,
+      "count": 37,
+      "frameW": 133,
+      "frameH": 80,
+      "fps": 13
+    },
+    {
+      "id": "skiff",
+      "file": "assets/props/atlas/skiff.png",
+      "cols": 8,
+      "rows": 6,
+      "count": 46,
+      "frameW": 226,
+      "frameH": 140,
+      "fps": 10
+    },
+    {
+      "id": "lantern",
+      "file": "assets/props/atlas/lantern.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 104,
+      "frameH": 110,
+      "fps": 14
+    },
+    {
+      "id": "crane",
+      "file": "assets/props/atlas/crane.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 98,
+      "frameH": 80,
+      "fps": 18
+    },
+    {
+      "id": "petals",
+      "file": "assets/props/atlas/petals.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 130,
+      "frameH": 70,
+      "fps": 20
+    },
+    {
+      "id": "pelican",
+      "file": "assets/props/atlas/pelican.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 96,
+      "frameH": 80,
+      "fps": 16
+    },
+    {
+      "id": "sailboat",
+      "file": "assets/props/atlas/sailboat.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 182,
+      "frameH": 120,
+      "fps": 10
+    },
+    {
+      "id": "beachball",
+      "file": "assets/props/atlas/beachball.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 84,
+      "frameH": 60,
+      "fps": 20
+    },
+    {
+      "id": "macaw",
+      "file": "assets/props/atlas/macaw.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 82,
+      "frameH": 80,
+      "fps": 18
+    },
+    {
+      "id": "monkey",
+      "file": "assets/props/atlas/monkey.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 116,
+      "frameH": 110,
+      "fps": 16
+    },
+    {
+      "id": "butterflies",
+      "file": "assets/props/atlas/butterflies.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 124,
+      "frameH": 70,
+      "fps": 20
+    },
+    {
+      "id": "shuttle",
+      "file": "assets/props/atlas/shuttle.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 347,
+      "frameH": 90,
+      "fps": 14
+    },
+    {
+      "id": "drone",
+      "file": "assets/props/atlas/drone.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 106,
+      "frameH": 70,
+      "fps": 18
+    },
+    {
+      "id": "satellite",
+      "file": "assets/props/atlas/satellite.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 94,
+      "frameH": 90,
+      "fps": 12
+    },
+    {
+      "id": "raven",
+      "file": "assets/props/atlas/raven.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 82,
+      "frameH": 80,
+      "fps": 20
+    },
+    {
+      "id": "carriage",
+      "file": "assets/props/atlas/carriage.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 191,
+      "frameH": 100,
+      "fps": 12
+    },
+    {
+      "id": "embers",
+      "file": "assets/props/atlas/embers.png",
+      "cols": 8,
+      "rows": 7,
+      "count": 49,
+      "frameW": 82,
+      "frameH": 90,
+      "fps": 18
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+ "portraits": [
+  {
+   "id": "shade",
+   "file": "assets/portraits/shade.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 25,
+   "frameW": 295,
+   "frameH": 300,
+   "fps": 8
+  },
+  {
+   "id": "coral",
+   "file": "assets/portraits/coral.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 25,
+   "frameW": 295,
+   "frameH": 300,
+   "fps": 8
+  },
+  {
+   "id": "viper",
+   "file": "assets/portraits/viper.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 30,
+   "frameW": 300,
+   "frameH": 300,
+   "fps": 8
+  },
+  {
+   "id": "fang",
+   "file": "assets/portraits/fang.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 25,
+   "frameW": 295,
+   "frameH": 300,
+   "fps": 8
+  },
+  {
+   "id": "nova",
+   "file": "assets/portraits/nova.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 25,
+   "frameW": 303,
+   "frameH": 300,
+   "fps": 8
+  },
+  {
+   "id": "jazz",
+   "file": "assets/portraits/jazz.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 25,
+   "frameW": 304,
+   "frameH": 300,
+   "fps": 8
+  },
+  {
+   "id": "vesper",
+   "file": "assets/portraits/vesper.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 25,
+   "frameW": 300,
+   "frameH": 300,
+   "fps": 8
+  },
+  {
+   "id": "jessica",
+   "file": "assets/portraits/jessica.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 30,
+   "frameW": 300,
+   "frameH": 300,
+   "fps": 8
+  },
+  {
+   "id": "loba",
+   "file": "assets/portraits/loba.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 30,
+   "frameW": 300,
+   "frameH": 300,
+   "fps": 8
+  },
+  {
+   "id": "malibu",
+   "file": "assets/portraits/malibu.png",
+   "cols": 8,
+   "rows": 4,
+   "count": 30,
+   "frameW": 300,
+   "frameH": 300,
+   "fps": 8
+  }
+ ]
+}
