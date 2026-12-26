@@ -1,0 +1,328 @@
+{
+  "generatedBy": "Sorceress Sprite Analyzer",
+  "sprite": "jolo-reeves-idle",
+  "type": "combat-hitboxes",
+  "note": "Hitboxes mark where this character DEALS damage. Coordinates are in the exported frame's pixel space (origin top-left). `frame` indexes the exported sheet (0-based). Hitboxes sharing an `id` belong to the same attack across frames; `active:false` means the box is defined but not live on that frame.",
+  "frames": [
+    {
+      "frame": 0,
+      "sourceFrame": 0,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_eus3",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 1,
+      "sourceFrame": 1,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_feen",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 2,
+      "sourceFrame": 2,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_vkck",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 3,
+      "sourceFrame": 3,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_i1uw",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 4,
+      "sourceFrame": 4,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_l38r",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 5,
+      "sourceFrame": 5,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_2qx1",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 6,
+      "sourceFrame": 6,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_wl9f",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 7,
+      "sourceFrame": 7,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_qm6b",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 8,
+      "sourceFrame": 8,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_w9ol",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 9,
+      "sourceFrame": 9,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_55k0",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "sourceFrame": 10,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_atfu",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 11,
+      "sourceFrame": 11,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_ed31",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 12,
+      "sourceFrame": 12,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_v090",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 13,
+      "sourceFrame": 13,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_o627",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 14,
+      "sourceFrame": 14,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_311s",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    },
+    {
+      "frame": 15,
+      "sourceFrame": 15,
+      "hitboxes": [
+        {
+          "id": "hit_mxy1k7oi_d4y1",
+          "type": "punch",
+          "x": 848,
+          "y": 91,
+          "w": 230,
+          "h": 1273,
+          "damage": 10,
+          "knockback": {
+            "x": 0,
+            "y": 0
+          },
+          "active": true
+        }
+      ]
+    }
+  ]
+}
