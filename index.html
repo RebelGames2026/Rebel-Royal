@@ -582,8 +582,24 @@
 })();
 </script>
 <!-- SFB_MOBILE_UI_END -->
+<button id="sfb-mobile-pause" type="button" style="position:fixed;top:10px;right:10px;z-index:9999;padding:8px 12px;display:none;">Pause</button>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+const btn = document.getElementById('sfb-mobile-pause');
+const sync = () => {
+  const fight = document.body.dataset.screen === 'fight' || !!document.querySelector('#sfb-touch-controls');
+  if (btn) btn.style.display = (window.matchMedia('(pointer: coarse), (max-width: 900px)').matches && fight) ? 'block' : 'none';
+};
+btn?.addEventListener('click', () => {
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', code: 'KeyP', bubbles: true }));
+  btn.textContent = btn.textContent === 'Pause' ? 'Resume' : 'Pause';
+});
+setInterval(sync, 500);
+});
+</script>
 </body>
 </html>
+
 
 
 
