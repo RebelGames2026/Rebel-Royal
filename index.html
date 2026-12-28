@@ -597,8 +597,19 @@ btn?.addEventListener('click', () => {
 setInterval(sync, 500);
 });
 </script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('#sfb-touch-controls .sfb-btn-special');
+    if (btn) {
+      const arm = () => { window.__syllables80Pressed = true; };
+      btn.addEventListener('pointerdown', arm, { passive: true });
+      btn.addEventListener('touchstart', arm, { passive: true });
+    }
+  });
+</script>
 </body>
 </html>
+
 
 
 
