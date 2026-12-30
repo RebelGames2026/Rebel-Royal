@@ -1,4 +1,4 @@
-﻿import {
+import {
   VIEW, GROUND_Y, ROUND, PHYSICS, COMBAT, MOVES, CHARACTERS, BOUNDS, ACTIONS, STAGES,
 } from './config.js';
 import { loadAll } from './loader.js';
@@ -31,6 +31,90 @@ const JOLO_SYLLABLES80_URLS = [
 const joloSyllables80Bufs = [];
 const joloSyllables80Audios = [];
 let joloSyllables80LastIdx = -1;
+
+const NVCK_HOPIN_URLS = [
+  'assets/audio/voice/nvck-hopin-1.MP3',
+  'assets/audio/voice/nvck-hopin-2.MP3',
+];
+const nvckHopinBufs = [null, null];
+let nvckHopinCycleIdx = 0;
+const NVCK_HOPIN_GAIN = 1.5;
+let nvckHopinCtx = null;
+// using nvckHopinBufs array
+let nvckHopinAudio = null;
+let nvckHopinSource = null;
+let nvckHopinActive = false;
+let nvckHopinToken = 0;
+
+function stopNvckHopinVoice() {
+  window.stopNvckHopinVoice = stopNvckHopinVoice;
+  nvckHopinToken++;
+  nvckHopinActive = false;
+  try {
+    if (nvckHopinSource) {
+      nvckHopinSource.onended = null;
+      nvckHopinSource.stop(0);
+      nvckHopinSource.disconnect();
+    }
+  } catch (_) {}
+  nvckHopinSource = null;
+  try {
+    if (nvckHopinAudio) {
+      nvckHopinAudio.pause();
+      nvckHopinAudio.currentTime = 0;
+    }
+  } catch (_) {}
+}
+
+function playNvckHopinVoice() {
+  const token = ++nvckHopinToken;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      if (!nvckHopinCtx) nvckHopinCtx = new AudioCtx();
+      if (nvckHopinCtx.state === 'suspended') { nvckHopinCtx.resume().then(() => { if (nvckHopinBuf) playBuf(nvckHopinBuf); }).catch(() => {}); }
+      const playBuf = (buf) => {
+        if (!buf) return false;
+        stopNvckHopinVoice();
+        const src = nvckHopinCtx.createBufferSource();
+        src.buffer = buf;
+        const gain = nvckHopinCtx.createGain();
+        gain.gain.value = NVCK_HOPIN_GAIN;
+        src.connect(gain);
+        gain.connect(nvckHopinCtx.destination);
+        nvckHopinSource = src;
+        nvckHopinActive = true;
+        src.onended = () => {
+          if (nvckHopinSource === src) nvckHopinSource = null;
+          nvckHopinActive = false;
+        };
+        src.start(0);
+        return true;
+      };
+      const idx = nvckHopinCycleIdx++ % NVCK_HOPIN_URLS.length; const url = NVCK_HOPIN_URLS[idx]; if (nvckHopinBufs[idx] && playBuf(nvckHopinBufs[idx])) return;
+      fetch(url)
+        .then((r) => (r.ok ? r.arrayBuffer() : null))
+        .then((ab) => (ab ? nvckHopinCtx.decodeAudioData(ab) : null))
+        .then((buf) => {
+          nvckHopinBufs[idx] = buf;
+          if (token !== nvckHopinToken) return;
+          playBuf(buf);
+        })
+        .catch(() => {});
+      return;
+    }
+  } catch (_) {}
+
+  try {
+    if (!nvckHopinAudio) {
+      nvckHopinAudio = new Audio(url);
+      nvckHopinAudio.preload = 'auto';
+    }
+    nvckHopinAudio.volume = Math.min(1, NVCK_HOPIN_GAIN * 0.6);
+    nvckHopinAudio.currentTime = 0;
+    nvckHopinAudio.play().catch(() => {});
+  } catch (_) {}
+}
 
 async function playJoloSyllables80Voice() {
   try {
@@ -69,6 +153,7 @@ async function playJoloSyllables80Voice() {
       src.connect(gain);
       gain.connect(comp);
       comp.connect(joloSyllables80Ctx.destination);
+
       src.start();
       return;
     }
@@ -246,7 +331,33 @@ function updateSyllables80(dt, fighters) {
   if (window.__syllables80Pressed) {
     window.__syllables80Pressed = false;
     const p1 = fighters?.[0];
-    if (p1 && p1.id === 'jolo-reeves') queueSyllables80(p1);
+    const p2 = fighters?.[1];
+    const roundActive = (typeof state === 'undefined')
+      ? true
+      : (state.phase === 'fight' || state.phase === 'active' || (!state.phase && !state.intro && !state.roundOver));
+    console.log('[syllables80-p1]', p1?.id, p1?.state, p1?.anim, { roundActive, phase: state?.phase });
+    if (!p1 || !roundActive || p1.defeated || p2?.defeated) {
+      // Ignore special inputs before the match officially starts.
+    }
+    else if (p1.id === 'jolo-reeves') queueSyllables80(p1);
+    else if (p1.id === 'nvck') {
+      const hopinBusy =
+        p1.anim === 'hopin' ||
+        p1.currentMove === 'hopIn' ||
+        (p1.state === 'attack' && p1.anim === 'hopin');
+      if (hopinBusy) return;
+      let ok = p1.startAttack('hopIn');
+      playNvckHopinVoice();
+      if (!ok && p1.data?.anims?.hopin) {
+        p1.move = MOVES.hopIn;
+        p1.hasHit = false;
+        p1.attackStarted = true;
+        p1.setState('attack', 'hopin');
+        p1.vx = 0;
+        ok = true;
+      }
+      console.log('[hopIn] forced:', ok, { state: p1.state, anim: p1.anim, hasHopin: Boolean(p1.data?.anims?.hopin) });
+    }
   }
 
   for (const fighter of (fighters || [])) {
@@ -765,11 +876,95 @@ function requestAction(id) {
 }
 
 /** This frame's player intent: keyboard, plus anything the bar asked for. */
+/* === SFB_MATCH_PAD_INTENT === */
+function readMatchPadIntent(prevState) {
+  const rawPads = typeof origGetGamepads === 'function'
+    ? origGetGamepads
+    : (navigator.getGamepads ? navigator.getGamepads.bind(navigator) : null);
+  if (!rawPads) return null;
+
+  const pad = [...rawPads()].find(Boolean);
+  if (!pad) return null;
+
+  const axX = pad.axes?.[0] ?? 0;
+  const axY = pad.axes?.[1] ?? 0;
+  const b = (i) => Boolean(pad.buttons?.[i]?.pressed);
+
+  const left = axX < -0.45 || b(14);
+  const right = axX > 0.45 || b(15);
+  const down = axY > 0.45 || b(13);
+  const upHeld = axY < -0.45 || b(12);
+  const block = b(4) || b(6); // LB / LT
+
+  const edge = (key, nowVal) => {
+    const prev = Boolean(prevState[key]);
+    prevState[key] = nowVal;
+    return nowVal && !prev;
+  };
+
+  const up = edge('up', upHeld);
+  let attack = null;
+  if (edge('jab', b(2))) attack = 'jab';          // X / Square
+  else if (edge('punch', b(3))) attack = 'punch'; // Y / Triangle
+  else if (edge('kick', b(0))) attack = 'kick';   // A / Cross
+  else if (edge('heavyKick', b(1))) attack = 'heavyKick'; // B / Circle
+
+  const moveX = (right ? 1 : 0) - (left ? 1 : 0);
+  const rbDown = b(5);
+  const wasRbDown = Boolean(prevState.rbDown);
+  prevState.rbDown = rbDown;
+  if (rbDown && !wasRbDown) {
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyQ', key: 'q', bubbles: true }));
+  } else if (!rbDown && wasRbDown) {
+    window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyQ', key: 'q', bubbles: true }));
+  }
+  const nowMs = performance.now();
+  const tapWindow = 280;
+  const dirEdge = (key, active) => {
+    const prev = Boolean(prevState[key]);
+    prevState[key] = active;
+    return active && !prev;
+  };
+  let dash = 0;
+  if (dirEdge('dashLeftEdge', left)) {
+    if (prevState.lastLeftTap && (nowMs - prevState.lastLeftTap) <= tapWindow) {
+      dash = -1;
+      prevState.lastLeftTap = 0;
+    } else {
+      prevState.lastLeftTap = nowMs;
+    }
+  }
+  if (dirEdge('dashRightEdge', right)) {
+    if (prevState.lastRightTap && (nowMs - prevState.lastRightTap) <= tapWindow) {
+      dash = 1;
+      prevState.lastRightTap = 0;
+    } else {
+      prevState.lastRightTap = nowMs;
+    }
+  }
+
+  return { moveX, up, down, block, attack, dash };
+}
+
 function playerIntent(p1, dt) {
   // Whatever the source, an attack is resolved against the stance she's in -
   // pressing kick in the air is the jump kick, and ducking is the low.
   const stance = (i) => resolveStance(i, p1.airborne);
-  const raw = input.intentFor(1);
+  const raw = (() => {
+    const k = input.intentFor(1);
+    if (state.screen !== 'fight' || matchPaused || demo?.active) return k;
+    const padState = window.__sfbMatchPadState || (window.__sfbMatchPadState = {});
+    const g = readMatchPadIntent(padState);
+    if (!g) return k;
+    return {
+      moveX: g.moveX !== 0 ? g.moveX : k.moveX,
+      up: k.up || g.up,
+      down: k.down || g.down,
+      block: k.block || g.block,
+      attack: k.attack || g.attack,
+      dash: g.dash !== 0 ? g.dash : k.dash,
+    };
+  })();
 
   /*
    * An attack pressed while she is busy is held for a moment rather than thrown
@@ -1568,6 +1763,15 @@ function update(dt) {
     p2.update(dt, i2, p1);
 
     separate(p1, p2);
+    resolveHopinLanding(p1, p2);
+    resolveHopinLanding(p2, p1);
+    updateHopinTailShake(p1);
+    updateHopinTailShake(p2);
+    for (const f of [p1, p2]) {
+      if (f && f.id === 'nvck' && nvckHopinActive && (f.state === 'hit' || f.state === 'airhit' || f.state === 'down' || f.state === 'stunned' || f.state === 'ko' || f.hurtTimer > 0)) {
+        stopNvckHopinVoice();
+      }
+    }
     resolveHits(p1, p2);
     resolveHits(p2, p1);
 
@@ -1596,6 +1800,7 @@ function update(dt) {
 }
 
 function resolveHits(attacker, defender) {
+  if (attacker.anim === 'hopin') return;
   const box = attacker.hitbox();
   if (!box) return;
   // Nothing connects with someone on the floor, or just off it.
@@ -1625,11 +1830,17 @@ function resolveHits(attacker, defender) {
   // The sweep trips them rather than staggering them - but only a clean one, so
   // guarding low is still the answer to it.
   const hitDamage = move?.special ? damage * (COMBAT.specialDamageScale ?? 1) : damage;
+  const isHopinTrip = move?.anim === 'hopin' || attacker.anim === 'hopin';
+  const attackerGrounded = !attacker.airborne && Math.abs(attacker.y - attacker.floorY) <= 2;
+  const defenderGrounded = !defender.airborne && Math.abs(defender.y - defender.floorY) <= 2;
+  const shouldKnockdown = isHopinTrip
+    ? (attackerGrounded && defenderGrounded)
+    : Boolean(move?.knockdown);
   defender.hurt(
     hitDamage, hitstun,
     Math.sign(defender.x - attacker.x) || attacker.facing,
     guarded,
-    Boolean(move?.knockdown)
+    shouldKnockdown
   );
 
   const cx = (box.x + box.w / 2 + defender.x) / 2;
@@ -1648,6 +1859,103 @@ function resolveHits(attacker, defender) {
     window.__hitBloodLast = { x: defender.x, y: defender.y, dir: __dir, heavy: __heavy };
     (typeof spawnHitBloodSplatter === 'function' ? spawnHitBloodSplatter : window.spawnHitBloodSplatter)(defender.x, (defender.y || 0) - 48, __dir, __heavy ? 1.1 : 0.85);
   }
+}
+
+
+function updateHopinTailShake(fighter) {
+  if (!fighter || fighter.anim !== 'hopin' || !fighter._hopinShakePeak) {
+    if (fighter) fighter._hopinShakePeak = 0;
+    return;
+  }
+  const frames = fighter.animData?.frames;
+  const total = Array.isArray(frames) ? frames.length : 0;
+  const startF = fighter._hopinShakeStartFrame ?? 15;
+  const curF = Number(fighter.frame ?? 0);
+  if (total <= startF + 1 || curF < startF) return;
+
+  const span = Math.max(1, (total - 1) - startF);
+  const t = Math.min(1, Math.max(0, (curF - startF) / span));
+  const env = Math.pow(1 - t, 1.6); // gradual falloff to 0 at the last frame
+  const mag = fighter._hopinShakePeak * env;
+
+  if (mag > 0.35 && state.stage && typeof state.stage.impact === 'function') {
+    state.stage.impact(mag * 0.35);
+  }
+  if (t >= 1 || fighter.animFinished?.()) {
+    fighter._hopinShakePeak = 0;
+  }
+}
+function resolveHopinLanding(attacker, defender) {
+  if (!attacker || !defender || defender.defeated) return;
+
+  if (attacker.anim !== 'hopin') {
+    attacker._hopinWasAirborne = false;
+    attacker._hopinCheckedFrame15 = false;
+    attacker._hopinTouchHit = false;
+    attacker._hopinPrevFrame = null;
+    attacker._hopinSessionId = null;
+    return;
+  }
+
+  // Detect a fresh hopin cast even if anim stayed 'hopin' across back-to-back triggers.
+  const frameIdx = Math.floor(attacker.frame ?? 0);
+  const prevFrame = attacker._hopinPrevFrame;
+  if (prevFrame !== null && frameIdx < prevFrame) {
+    attacker._hopinCheckedFrame15 = false;
+    attacker._hopinTouchHit = false;
+  }
+  attacker._hopinPrevFrame = frameIdx;
+
+  if (attacker.airborne) {
+    attacker._hopinWasAirborne = true;
+  }
+
+  // Only evaluate once when reaching frame 15 (including 14->16 skips).
+  const isFrame15 = frameIdx === 15 || (prevFrame !== null && prevFrame < 15 && frameIdx >= 15);
+  if (frameIdx < 15 && !isFrame15) return;
+  if (attacker._hopinCheckedFrame15) return;
+  if (frameIdx > 15 && !isFrame15) {
+    attacker._hopinCheckedFrame15 = true;
+    return;
+  }
+
+  const attGrounded = !attacker.airborne && Math.abs(attacker.y - attacker.floorY) <= 8;
+  if (!attGrounded) return;
+
+  attacker._hopinCheckedFrame15 = true;
+  attacker._hopinWasAirborne = false;
+
+  const defGrounded = !defender.airborne && Math.abs(defender.y - defender.floorY) <= 8;
+  if (!defGrounded) return;
+
+  attacker.chain = 0;
+
+  if (state.cpu && attacker === state.fighters[0] && defender === state.fighters[1]) {
+    state.cpu.provoke();
+  }
+
+  const move = attacker.move || MOVES.hopIn;
+  const damage = move?.damage ?? 16;
+  const hitstun = move?.hitstun ?? 0.35;
+  const hitDamage = move?.special ? damage * (COMBAT.specialDamageScale ?? 1) : damage;
+  const fromDir = Math.sign(defender.x - attacker.x) || attacker.facing;
+  const guarded = defender.blocking && !defender.airborne &&
+    Math.sign(attacker.x - defender.x) === defender.facing;
+
+  const prevStaggers = defender.staggers ?? 0;
+  defender.hurt(hitDamage, hitstun, fromDir, guarded, true);
+  if ((defender.staggers ?? 0) > prevStaggers) {
+    defender.stunMeter = 0;
+  }
+  spawnImpact(defender.x, defender.floorY - 48, guarded);
+  playHit(attacker.anim, damage, guarded, attacker, defender);
+  if (state.stage && typeof state.stage.impact === 'function') {
+    state.stage.impact(guarded ? 5.5 : Math.max(16, (COMBAT.shakeOnHit ?? 7) * (damage / 10) * 2.2));
+    attacker._hopinShakePeak = guarded ? 6 : 20;
+    attacker._hopinShakeStartFrame = 15;
+  }
+  const weight = 1 + damage * COMBAT.hitstopPerDamage;
+  state.hitstop = Math.max(state.hitstop, COMBAT.hitstopFrames * weight * (guarded ? 0.6 : 1));
 }
 
 /* ------------------------------------------------------------- particles --- */
@@ -2723,6 +3031,12 @@ for (const id of ids) {
     };
   }
 })();
+
+
+
+
+
+
 
 
 
