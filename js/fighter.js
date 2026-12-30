@@ -102,6 +102,20 @@ export class Fighter {
    * forwards and backwards can share one animation without restarting it at the
    * turn.
    */
+  startHopinMove(airborneStart = this.airborne) {
+    this.setAnim('hopin', { restart: true, dir: 1, rate: 1 });
+    this._hopinCheckedFrame15 = false;
+    if (this.id === 'nvck' && this.anim === 'hopin' && (this.frame ?? 0) < 3) {
+      this.frame = 3;
+    }
+    this._hopinWasAirborne = Boolean(airborneStart);
+    if (airborneStart) {
+      const fps = this.animFps();
+      const targetFrame = 10;
+      this.frame = targetFrame;
+      this.animTime = fps > 0 ? (targetFrame + 0.001) / fps : 0;
+    }
+  }
   setAnim(name, { restart = true, dir = 1, rate = 1 } = {}) {
     this.animDir = dir;
     this.animRate = rate;
@@ -236,8 +250,8 @@ export class Fighter {
     // A move belongs to one stance. The rewrites in input.js pick the right one
     // for whichever button was pressed, so this is the backstop that keeps a
     // crouching normal from coming out standing (and vice versa).
-    if (move.air !== this.airborne) return false;
-    if (Boolean(move.crouch) !== this.crouching) return false;
+    if (!move.special && move.air !== this.airborne) return false;
+    if (!move.special && Boolean(move.crouch) !== this.crouching) return false;
     if (!this.canAct() && !this.attackCancelable()) return false;
 
 
@@ -290,6 +304,7 @@ export class Fighter {
   }
 
   hurt(damage, hitstun, fromDir, blocked, knockdown = false) {
+    if (this.id === 'nvck' && !blocked && typeof window.stopNvckHopinVoice === 'function') window.stopNvckHopinVoice();
     if (this.defeated) return;
     // Guarded here as well as in resolveHits so being on the floor is genuinely
     // safe whatever calls this.
@@ -939,7 +954,9 @@ export class Fighter {
     }
     if (this.hasHit) return null;
     const a = this.animData;
+    if (!a || !Array.isArray(a.frames)) return null;
     const f = a.frames[this.frame];
+    if (!f) return null;
     const isJolo = (this.charId === 'jolo-reeves' || this.id === 'jolo-reeves' || this.characterId === 'jolo-reeves' || (a && a.file && a.file.includes('jolo-reeves')));
     const isNvck = (this.charId === 'nvck' || this.id === 'nvck' || this.characterId === 'nvck' || (a && a.file && a.file.includes('/nvck/')));
     const nvckPunchAnims = ['punch', 'jab', 'hpunch', 'cpunch', 'chpunch', 'jumppunch'];
@@ -948,6 +965,7 @@ export class Fighter {
     const nvckCkickActive = isNvck && this.anim === 'ckick' && Array.isArray(a.frames) && this.frame >= 6 && this.frame <= 12;
     const nvckJumpkickActive = isNvck && this.anim === 'jumpkick' && Array.isArray(a.frames) && this.frame >= 5 && this.frame <= 14;
     const nvckPunchActive = isNvck && nvckPunchAnims.includes(this.anim) && this.frame >= 3 && this.frame <= 9;
+    const nvckHopinActive = isNvck && this.anim === 'hopin' && this.frame >= 10 && this.frame <= 19;
     const jabActive = isJolo && this.anim === 'jab' && a && Array.isArray(a.frames) && this.frame >= Math.floor(a.frames.length * 0.45) && this.frame <= Math.floor(a.frames.length * 0.65);
     const kickActive = isJolo && this.anim === 'kick' && Array.isArray(a.frames) && this.frame >= 4 && this.frame <= 9;
     const ckickActive = isJolo && this.anim === 'ckick' && Array.isArray(a.frames) && this.frame >= 8 && this.frame <= 13;
@@ -997,6 +1015,8 @@ export class Fighter {
       hit = { x: 48, y: -126, w: 88, h: 68 };
     } else if (jumpkickActive) {
       hit = { x: 44, y: -110, w: 92, h: 64 };
+    } else if (nvckHopinActive) {
+      hit = { x: 24, y: -96, w: 120, h: 96 };
     } else if (nvckPunchActive) {
       hit = (this.anim === 'cpunch')
         ? { x: 48, y: -82, w: 72, h: 44 }
@@ -1045,6 +1065,10 @@ export class Fighter {
 
   draw(ctx) {
     const a = this.animData;
+    if (a && (!Array.isArray(a.frames) || a.frames.length === 0 || a.frames.every((x) => !x)) && a.cols && a.rows) {
+      const total = a.count ?? (a.cols * a.rows);
+      a.frames = Array.from({ length: total }, (_, i) => ({ i }));
+    }
     if (!a || !Array.isArray(a.frames) || a.frames.length === 0) return;
     const f = a.frames[this.frame] || a.frames[0];
     const anchor = this.anchorFor(a);
@@ -1097,10 +1121,17 @@ export class Fighter {
     let drawX = joloDrawX, drawY = joloDrawY, drawW = joloDrawW, drawH = joloDrawH;
     const isNvck = (this.charId === 'nvck' || this.id === 'nvck' || this.characterId === 'nvck' || (a && a.file && a.file.includes('/nvck/')));
     if (isNvck && a && a.frameW && a.frameH) {
-      const targetH = (this.anim === 'walk') ? 214 : (this.anim === 'block' ? 216 : (this.anim === 'fall' ? 196 : 218));
+      const targetH = (this.anim === 'walk') ? 214 : (this.anim === 'block' ? 216 : (this.anim === 'fall' ? 196 : (this.anim === 'hopin' ? 512 : 218)));
       const s = targetH / a.frameH;
-      drawW = Math.max(1, Math.min(420, Math.round(a.frameW * s)));
+      const hopinWidthScale = (this.anim === 'hopin') ? 0.90 : 1;
+      drawW = Math.max(1, Math.min(420, Math.round(a.frameW * s * hopinWidthScale)));
       drawH = Math.max(1, Math.min(420, Math.round(a.frameH * s)));
+      const hopinFrameIdx = Math.floor(this.frame ?? 0);
+      if (this.anim === 'hopin' && hopinFrameIdx >= 0 && hopinFrameIdx <= 6) {
+        const prevH = drawH;
+        drawH = Math.min(420, Math.round(drawH * 1.12)); // ~12% taller, width unchanged
+        drawY -= (drawH - prevH); // keep feet grounded
+      }
       drawX = Math.round(-drawW / 2); if (this.anim === 'punch' || this.anim === 'jab' || this.anim === 'hpunch' || this.anim === 'cpunch' || this.anim === 'chpunch' || this.anim === 'jumppunch') drawX -= 1;
       drawY = -drawH + 18;
     }
@@ -1170,10 +1201,22 @@ export class Fighter {
       drawX = Math.round(-drawW / 2) + 12;
       drawY = Math.round(-drawH) + 14;
     }
+    let srcX = sx;
+    let srcW = a.frameW;
+    let dstX = drawX;
+    let dstW = drawW;
+    if (isNvck && this.anim === 'hpunch' && srcW > 8) {
+      const trimLeft = 3; // trims neighboring white VFX bleed on the left edge
+      const scaleX = dstW / srcW;
+      srcX += trimLeft;
+      srcW -= trimLeft;
+      dstW = Math.max(1, Math.round(srcW * scaleX));
+      dstX += Math.round(trimLeft * scaleX);
+    }
     ctx.drawImage(
       a.image,
-      sx, sy, a.frameW, a.frameH,
-      drawX, drawY, drawW, drawH
+      srcX, sy, srcW, a.frameH,
+      dstX, drawY, dstW, drawH
     );
     ctx.restore();
   }
@@ -1354,6 +1397,11 @@ export function separate(a, b) {
 export function overlaps(a, b) {
   return a && b && a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
+
+
+
+
+
 
 
 

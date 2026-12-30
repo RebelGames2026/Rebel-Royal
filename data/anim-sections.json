@@ -1,4 +1,4 @@
-{
+﻿{
     "shade":  {
                   "jumpkick":  {
                                    "assetId":  "053d6b7c-5760-4a19-963c-90ebee5924f9",
@@ -3164,87 +3164,6 @@
                                                           "fpsCustom":  false
                                                       }
                                                   ]
-                                 },
-                        "jumpkick":  {
-                                         "assetId":  "a0ac86df-e30b-464d-8b7b-f36a2b8ba580",
-                                         "label":  "jump kick",
-                                         "taggedAt":  "2026-08-29T21:34:43.965Z",
-                                         "sections":  [
-                                                          {
-                                                              "name":  "kick start",
-                                                              "frames":  [
-                                                                             14
-                                                                         ],
-                                                              "pingPong":  false,
-                                                              "reverse":  false,
-                                                              "loop":  false,
-                                                              "fps":  15,
-                                                              "fpsCustom":  false
-                                                          },
-                                                          {
-                                                              "name":  "kick",
-                                                              "frames":  [
-                                                                             15,
-                                                                             16,
-                                                                             17
-                                                                         ],
-                                                              "pingPong":  true,
-                                                              "reverse":  true,
-                                                              "loop":  true,
-                                                              "fps":  5,
-                                                              "fpsCustom":  true
-                                                          },
-                                                          {
-                                                              "name":  "kick land",
-                                                              "frames":  [
-                                                                             18,
-                                                                             19,
-                                                                             20,
-                                                                             21,
-                                                                             23,
-                                                                             25,
-                                                                             28
-                                                                         ],
-                                                              "pingPong":  false,
-                                                              "reverse":  false,
-                                                              "loop":  false,
-                                                              "fps":  15,
-                                                              "fpsCustom":  false
-                                                          }
-                                                      ]
-                                     },
-                        "jumppunch":  {
-                                          "assetId":  "df4706ce-87cc-4755-9beb-9abf93c3d52d",
-                                          "label":  "jump punch",
-                                          "taggedAt":  "2026-08-29T21:35:16.983Z",
-                                          "sections":  [
-                                                           {
-                                                               "name":  "punch",
-                                                               "frames":  [
-                                                                              17
-                                                                          ],
-                                                               "pingPong":  false,
-                                                               "reverse":  false,
-                                                               "loop":  false,
-                                                               "fps":  15,
-                                                               "fpsCustom":  false
-                                                           },
-                                                           {
-                                                               "name":  "land",
-                                                               "frames":  [
-                                                                              20,
-                                                                              22,
-                                                                              23,
-                                                                              25,
-                                                                              28
-                                                                          ],
-                                                               "pingPong":  false,
-                                                               "reverse":  false,
-                                                               "loop":  false,
-                                                               "fps":  15,
-                                                               "fpsCustom":  false
-                                                           }
-                                                       ]
-                                      }
+                                 }
                     }
 }
